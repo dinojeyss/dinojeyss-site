@@ -14,6 +14,9 @@
 <meta name="theme-color" content="#0a1630">
 <link rel="icon" href="assets/dino.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dinojeyss.com/#site", "url": "https://dinojeyss.com/", "name": "Dino Jeyss", "inLanguage": ["tr", "en", "es"]}, {"@type": "Person", "@id": "https://dinojeyss.com/#dino", "name": "Dino Jeyss", "url": "https://dinojeyss.com/", "image": "https://dinojeyss.com/assets/dino.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Orlando", "addressRegion": "FL", "addressCountry": "US"}, "sameAs": ["https://www.youtube.com/@dinojeyss"]}]}</script>
+<style>.ridevid{margin:0 0 26px}.ridevid .vbox{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}.ridevid video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.ridevid button{position:absolute;top:10px;left:10px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:var(--y);color:#0a1634;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}.ridevid button .off,.ridevid button[aria-pressed=true] .on{display:none}.ridevid button[aria-pressed=true] .off{display:inline}
+.ridevid p{margin:10px 0 0;font-size:16px;color:#fff}@media(max-width:900px){.ridevid .vbox{margin:0 -18px;border-radius:0}}</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -35,6 +38,9 @@
 <div class="row"><a class="btn red" href="https://www.youtube.com/@dinojeyss" target="_blank" rel="noopener">▶ <span data-tr="YouTube&#x27;da İzle" data-en="Watch on YouTube" data-es="Ver en YouTube" >YouTube'da İzle</span></a>
 <a class="btn line" href="https://www.instagram.com/dinojeyss/" target="_blank" rel="noopener"><span data-tr="Instagram" data-en="Instagram" data-es="Instagram" >Instagram</span></a>
 <a class="btn" href="/ride" onclick="try{localStorage.getItem('ride-lang')||localStorage.setItem('ride-lang',document.documentElement.lang)}catch(e){}"><span data-tr="Orlando&#x27;da yolculuk ayırt" data-en="Book a ride in Orlando" data-es="Reservar un viaje en Orlando" >Orlando'da yolculuk ayırt</span></a></div>
+<div class="ridevid"><div class="vbox"><video id="ridevid" muted loop playsinline preload="none" poster="assets/ride-promo.jpg" aria-label="Dino Jeyss, Orlando"><source src="assets/ride-promo.mp4" type="video/mp4"></video>
+<button type="button" id="ridesnd" aria-pressed="false"><span class="on">🔊 <span data-tr="Sesi aç" data-en="Sound on" data-es="Sonido" >Sesi aç</span></span><span class="off">🔇 <span data-tr="Sesi kapat" data-en="Sound off" data-es="Silenciar" >Sesi kapat</span></span></button></div>
+<p><span data-tr="Orlando&#x27;da özel şoförünüz. Doğrudan ayırtın, ben onaylayınca ödeyin." data-en="Your private driver in Orlando. Book direct, pay only after I confirm." data-es="Su conductor privado en Orlando. Reserve directo y pague solo cuando yo confirme." >Orlando'da özel şoförünüz. Doğrudan ayırtın, ben onaylayınca ödeyin.</span></p></div>
 <div class="stats">
 <div><b><span data-tr="8,88 B" data-en="8.88K" data-es="8,88 mil" >8,88 B</span></b><span><span data-tr="YouTube abone" data-en="YouTube subscribers" data-es="suscriptores en YouTube" >YouTube abone</span></span></div>
 <div><b data-num="75">75</b><span><span data-tr="Video" data-en="Videos" data-es="Videos" >Video</span></span></div>
@@ -101,5 +107,13 @@
 </div></div></section>
 </main>
 <footer><div class="wrap">© 2026 Dino Jeyss · dinojeyss.com</div></footer>
+<script>(function(){var v=document.getElementById("ridevid"),b=document.getElementById("ridesnd"),seen=false,stop=false;if(!v)return;
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function snd(on){v.muted=!on;v.loop=!on;b.setAttribute("aria-pressed",on?"true":"false")}
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(calm)stop=true;
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen&&!stop)play();else v.pause()},{threshold:.35}).observe(v);else if(!stop)play();
+b.addEventListener("click",function(){var on=v.muted;snd(on);if(on){stop=false;try{v.currentTime=0}catch(e){}play()}});
+v.addEventListener("click",function(){if(v.paused){stop=false;play()}else{stop=true;v.pause()}});
+v.addEventListener("ended",function(){snd(false);play()})})();</script>
 </body>
 </html>
